@@ -1,0 +1,6 @@
+name: Awake Guardian
+icon: 👀
+description: 防瞌睡守護者 — 用 Mac 鏡頭偵測閉眼、打哈欠、低頭，UNO Q 判斷疲勞並用 LED 點陣與 RGB 燈警告。
+
+bricks:
+  - arduino:web_ui

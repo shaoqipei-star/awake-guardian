@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>防瞌睡守護者 · UNO Q</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>防瞌睡守護者 <span class="tag">UNO Q Edge AI</span></h1>
+    <div id="conn" class="conn">連線中…</div>
+  </header>
+
+  <main>
+    <section class="left">
+      <div class="cam">
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="overlay"></canvas>
+        <div id="start-layer" class="start-layer">
+          <button id="start" class="big">開始守護</button>
+          <p>按下後會開啟鏡頭，請正視鏡頭 3 秒完成校正</p>
+        </div>
+      </div>
+      <div class="chart-box">
+        <div class="chart-title">眼睛張開程度 EAR（藍線）與閉眼門檻（橘線）</div>
+        <canvas id="chart" width="900" height="160"></canvas>
+      </div>
+      <div class="controls">
+        <button id="recal">重新校正</button>
+        <button id="reset">重新開始</button>
+        <button id="mute">🔔 警報聲：開</button>
+      </div>
+    </section>
+
+    <section class="right">
+      <div id="status" class="status calibrating">
+        <div class="status-label">目前狀態</div>
+        <div id="status-text" class="status-text">等待開始</div>
+        <div class="closed-bar"><div id="closed-fill"></div></div>
+      </div>
+
+      <div class="score-card">
+        <div class="score-label">專注分數（最近 2 分鐘）</div>
+        <div id="score" class="score">—</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b id="s-blink">0</b><span>眨眼 / 分鐘</span></div>
+        <div class="stat"><b id="s-yawn">0</b><span>打哈欠</span></div>
+        <div class="stat"><b id="s-drowsy">0</b><span>瞌睡警報</span></div>
+        <div class="stat"><b id="s-head">0</b><span>低頭過久</span></div>
+        <div class="stat"><b id="s-away">0</b><span>離開座位</span></div>
+        <div class="stat"><b id="s-time">0:00</b><span>守護時間</span></div>
+      </div>
+
+      <div class="numbers">
+        EAR <b id="n-ear">—</b>（門檻 <b id="n-thr">—</b>）　MAR <b id="n-mar">—</b>　頭部角度 <b id="n-pitch">—</b>°
+        <br><small id="n-latency"></small>
+      </div>
+
+      <div class="log-box">
+        <div class="chart-title">事件紀錄</div>
+        <ul id="log"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="libs/socket.io.min.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
